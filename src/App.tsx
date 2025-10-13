@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Register } from "./pages/Register";
 import { Home } from "./pages/Home";
+import { Ranking } from "./pages/Ranking";
+import { AuthContainer } from "./pages/AuthContainer";
 import MainLayout from "./layouts/MainLayout";
 
 function App() {
@@ -8,10 +9,10 @@ function App() {
     <Router>
       <Routes>
         <Route
-          path="/register"
+          path="/register/:codeFromUrl?"
           element={
             <MainLayout>
-              <Register />
+              <AuthContainer />
             </MainLayout>
           }
         />
@@ -20,6 +21,22 @@ function App() {
           element={
             <MainLayout>
               <Home />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/home"
+          element={
+            <MainLayout>
+              <Home />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/ranking"
+          element={
+            <MainLayout>
+              <Ranking />
             </MainLayout>
           }
         />

@@ -15,10 +15,15 @@ export default function MainLayout({ children }: MainLayoutProps) {
         </Link>
 
         <div>
+          <Link to="/ranking" className="mr-8">
+            Ranking
+          </Link>
+          <Link to="/register" className="mr-8">
+            Register
+          </Link>
           <Link to="/home" className="mr-4">
             Home
           </Link>
-          <Link to="/register">Register</Link>
         </div>
       </nav>
 

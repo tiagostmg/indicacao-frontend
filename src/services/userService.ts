@@ -1,11 +1,6 @@
+import type { CreateUserDto } from "../types/createUser.dto";
+import type { LoginUserDto } from "../types/loginUser.dto";
 import axiosInstance from "./config/axiosInstance";
-
-export interface CreateUserDto {
-  name: string;
-  email: string;
-  password: string;
-  referral_code_used?: string | null;
-}
 
 export async function getUsers() {
   const response = axiosInstance.get("/users");
@@ -22,5 +17,10 @@ export async function createUser(user: CreateUserDto) {
     user.referral_code_used = null;
   }
   const response = axiosInstance.post("/users/register", user);
+  return response;
+}
+
+export async function loginUser(user: LoginUserDto) {
+  const response = axiosInstance.post("/users/login", user);
   return response;
 }
