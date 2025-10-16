@@ -16,11 +16,11 @@ export async function createUser(user: CreateUserDto) {
   if (user.referral_code_used == "") {
     user.referral_code_used = null;
   }
-  const response = axiosInstance.post("/users/register", user);
+  const response = axiosInstance.post("/users/", user);
   return response;
 }
 
 export async function loginUser(user: LoginUserDto) {
-  const response = axiosInstance.post("/users/login", user);
+  const response = axiosInstance.post("/login/", user);
   return response;
 }
