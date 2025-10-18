@@ -2,6 +2,14 @@
 /* @import "tailwindcss/preflight"; */
 /* @import "tailwindcss/utilities"; */
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+*,
+*::before,
+*::after {
+  @apply transition-colors duration-200 ease-in-out;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

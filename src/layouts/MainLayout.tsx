@@ -91,7 +91,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           {/* 3. A lógica do botão continua a mesma */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full hover:bg-gray-700 transition-colors"
+            className="p-2 rounded-full hover:bg-gray-700 transition-colors cursor-pointer"
             title="Alterar tema"
           >
             {theme === "light" ? <MoonIcon /> : <SunIcon />}
